@@ -21,3 +21,10 @@
 - Two of the listed rules are for Linux/Mac and cloud apps, so I'm not using them in this Windows project.
 - Password spraying (T1110.003): one common password tried on many accounts, so no single account gets locked out.
 - To detect it, my detector will count different usernames failing from one IP in a short time, not just total failures.
+
+## Other event IDs
+- 4720 means a user account was created. After a suspicious login it could be a backdoor account so the attacker can return (MITRE T1136.001).
+- 1102 means the Security log was cleared. This is rarely normal and could be an attacker hiding their tracks (MITRE T1070.001).
+- Story: login (4624), then new account (4720), then log cleared (1102) points to an attacker getting in, staying in and hiding.
+- Clearing the log deletes earlier events, so SOCs forward logs to a SIEM to keep a copy.
+- My own Security log is capped at 20 MB and overwrites the oldest events when full. My laptop showed no 4720 or 1102 events.
