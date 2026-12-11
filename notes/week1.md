@@ -6,7 +6,8 @@
 - Alerts are warnings on a security dashboard. A good defender spots the important alert among the noisy ones.
 - In the practical, I found the critical alert, identified the attacker's IP address, and reviewed the web pages they tried to open.
 - To stop the attack, I deployed three protections: blocking the attacker's IP, slowing down their requests, and turning on filtering for this kind of probing.
-- The alert had a MITRE ATT&CK tag. I will check the correct ID on attack.mitre.org before I use it in my own rules.
+- The room tagged the alert T1595.001 (Scanning IP Blocks), but MITRE defines guessing hidden web pages as T1595.003 (Wordlist Scanning), under the Reconnaissance tactic.
+
 
 ## Search Skills
 - Shodan-style search: I searched "apache" and saw IP addresses, locations, ISPs, open ports and server software. Filters like `org` and `hostname` narrow the results.
