@@ -28,3 +28,4 @@
 - Story: login (4624), then new account (4720), then log cleared (1102) points to an attacker getting in, staying in and hiding.
 - Clearing the log deletes earlier events, so SOCs forward logs to a SIEM to keep a copy.
 - My own Security log is capped at 20 MB and overwrites the oldest events when full. My laptop showed no 4720 or 1102 events.
+
