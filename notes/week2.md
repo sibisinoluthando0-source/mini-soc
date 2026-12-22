@@ -81,3 +81,34 @@
 - Add rules for 4720 (account created) and 1102 (log cleared).
 - Save alerts to a CSV or HTML report.
 - Read real .evtx logs and pull out the account and IP fields.
+
+# Day 6: Password spraying rule (T1110.003)
+- Password spraying means an attacker tries one common password on many different accounts, so no single account fails often enough to be locked out or noticed.
+- My Rule 1 counts failed logins per IP. A slow spray stays under its limit, so I added Rule 2: 10 or more different accounts failing from one IP within 10 minutes raises a MEDIUM alert (`SPRAY_ACCOUNTS = 10`, `SPRAY_WINDOW = 10 minutes`).
+- I created `data/spray_events.csv` with 27 fake events:
+  - 203.0.113.99: 12 different accounts, one failure every 45 seconds. This should trigger spraying.
+  - 198.51.100.20: 3 different accounts failing, like an office with typos. No alert.
+  - 192.0.2.50: 12 failures on one account (`admin`) in under 2 minutes. This should trigger brute force, not spraying.
+- Result on spray_events.csv: a MEDIUM brute-force alert for 192.0.2.50 and a MEDIUM spraying alert for 203.0.113.99 (accounts=12). Output: "Checked 27 events. Alerts raised: 2".
+- Result on sample_events.csv (my Day 5 data): still the same single HIGH alert for 203.0.113.50 (34 events). This shows the new rule did not break the old one and did not raise false alerts.
+
+## What changed in the code
+- Added a second filing cabinet, `spray_events`, which stores the account name with each failure time. Rule 1 only needed the times.
+- Rule 2 slides a 10-minute window along each IP's failures and builds a set of the account names inside it. A set keeps each name once, so `len(accounts)` counts different accounts, not total failures.
+- I kept the Day 5 version of the script in `detector/versions/brute_force_day5.py` so my progress stays visible on GitHub. The main file `detector/brute_force.py` always holds the latest version.
+
+## What I learned
+- Why the spraying IP is not caught by Rule 1 and the single-account IP is not caught by Rule 2: [...]
+- Rules should be tested in both directions: confirm they alert on the attack, and confirm they stay quiet on normal activity and on the other rule's attack.
+- Keeping each day's version of a script, and linking it from my notes, lets someone reading my notes see exactly what I built that day.
+
+## Limits of my rules
+- Rule 2 only raises MEDIUM. It does not yet check whether one of the sprayed accounts logged in successfully afterwards, which would make it HIGH.
+- Both rules group by one IP address, so an attacker who spreads the guesses across many IPs would avoid them.
+- The thresholds (10 failures, 10 accounts, 5 and 10 minute windows) are my own choices and would need tuning on real logs.
+- Tested only on fake data so far.
+
+## Next steps
+- Add rules for 4720 (account created) and 1102 (log cleared).
+- Make Rule 2 HIGH when a sprayed account logs in afterwards.
+- Save alerts to a CSV or HTML report.
