@@ -56,6 +56,7 @@
   - 198.51.100.7: 4 failures spread over 30 minutes, then a success, like a forgetful user. No alert.
   - 192.0.2.99: 12 failures, one every 5 minutes for an hour. No alert, because it is too slow.
 - Result: the script printed one HIGH alert for 203.0.113.50 (15 failures, success as admin at 02:04:10) and no alerts for the other three. Output: "Checked 34 events. Alerts raised: 1".
+- Day 5 version of the script: [detector/versions/brute_force_day5.py](../detector/versions/brute_force_day5.py)
 
 ## How brute_force.py works
 - Settings at the top: `FAIL_LIMIT` (a count of 10), `WINDOW` (5 minutes) and `SUCCESS_WITHIN` (10 minutes). The first is a number of failures and the other two are lengths of time.
